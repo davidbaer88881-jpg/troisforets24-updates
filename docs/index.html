@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois Forêts 24 – Langstrecken-Rennspiel für Mac und Windows</title>
+<meta name="description" content="Trois Forêts 24: Langstrecken-Rennen in Spa-Francorchamps mit GT3 und Hypercars, Online-Rennen mit Freunden. Kostenlos für Mac und Windows.">
+<meta property="og:title" content="Trois Forêts 24">
+<meta property="og:description" content="Langstrecken-Rennspiel für Mac und Windows – GT3, Hypercars, Spa-Francorchamps, Online mit Freunden.">
+<meta property="og:image" content="hero.jpg">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #0b0d12; --panel: #141821; --line: #232937; --text: #eef1f6; --muted: #9aa3b5;
+    --accent: #ff7a1a; --accent2: #ffb347; --ok: #3ddc84;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent2); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11,13,18,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+  header.top img { width: 36px; height: 36px; border-radius: 9px; }
+  header.top b { font-size: 18px; letter-spacing: .3px; }
+  header.top nav { margin-left: auto; display: flex; gap: 22px; }
+  header.top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  header.top nav a:hover { color: var(--text); }
+
+  .hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: url(hero.jpg) center/cover no-repeat; transform: scale(1.03); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,13,18,.15) 0%, rgba(11,13,18,.55) 45%, var(--bg) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 56px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent2); background: rgba(255,122,26,.14); border: 1px solid rgba(255,122,26,.35); padding: 4px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; margin: 16px 0 12px; letter-spacing: -1px; }
+  .lead { font-size: clamp(17px, 2.2vw, 21px); color: #d5dae4; max-width: 680px; margin: 0 0 28px; }
+
+  .dl { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 14px; font-weight: 700; font-size: 17px; text-decoration: none; transition: transform .12s, box-shadow .12s, background .12s; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn small { display: block; font-weight: 500; font-size: 13px; opacity: .85; }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), #ff4d1a); color: #fff; box-shadow: 0 10px 30px rgba(255,90,26,.35); }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,90,26,.45); }
+  .btn.ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--line); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 10px; letter-spacing: -.5px; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 720px; }
+
+  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .ico { font-size: 26px; margin-bottom: 8px; }
+
+  .shots { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+  .shots img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .shots img:first-child { grid-row: span 2; }
+
+  .install { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .os { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .os.active { border-color: rgba(255,122,26,.6); box-shadow: 0 0 0 1px rgba(255,122,26,.25) inset; }
+  .os h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 22px; }
+  .os .size { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 18px 0 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 16px 46px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,122,26,.16); color: var(--accent2); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .note { background: rgba(255,179,71,.08); border: 1px solid rgba(255,179,71,.3); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: #e9dcc8; }
+  .note b { color: var(--accent2); }
+  code { background: #0a0c11; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: 13.5px; }
+  .kbd { display: inline-block; border: 1px solid #3a4253; border-bottom-width: 2px; border-radius: 6px; padding: 0 7px; font-size: 13px; background: #1a1f2b; }
+
+  .req { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .req .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) { header.top nav { display: none; } .shots { grid-template-columns: 1fr; } .shots img:first-child { grid-row: auto; } .hero { min-height: 520px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b>Trois Forêts 24</b>
+    <nav><a href="#features">Spiel</a><a href="#install">Installieren</a><a href="#faq">Fragen</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">Kostenlos · Mac &amp; Windows</span>
+    <h1>Trois Forêts 24</h1>
+    <p class="lead">Langstrecken-Rennen in Spa-Francorchamps und im Circuit des Trois Forêts. GT3 und Hypercars, Tag und Nacht, Regen, Boxenstopps, Online-Rennen mit Freunden.</p>
+    <div class="dl">
+      <a class="btn primary" id="dl-main" href="#install">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+        <span id="dl-main-text">Jetzt herunterladen<small>Mac oder Windows</small></span>
+      </a>
+      <a class="btn ghost" id="dl-other" href="#install">Andere Plattform</a>
+    </div>
+    <div class="meta">Version 55 · neue Inhalte kommen automatisch als Update beim Spielstart</div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Echtes Langstrecken-Gefühl</h2>
+    <p class="sub">Alles, was ein 24-Stunden-Rennen ausmacht – vom kalten Reifen in der Einführungsrunde bis zum Boxenstopp in der Nacht.</p>
+    <div class="feat">
+      <div class="card"><div class="ico">🏁</div><h3>Spa-Francorchamps</h3><p>Echter Streckenverlauf mit Höhenprofil, Eau Rouge, Raidillon und Tribünen – dazu der Circuit des Trois Forêts.</p></div>
+      <div class="card"><div class="ico">🏎️</div><h3>GT3 und Hypercars</h3><p>Mercedes-AMG GT3, BMW M4 GT3 und Hypercar, mit Cockpit, Lenkrad-Display und echten Lichtern.</p></div>
+      <div class="card"><div class="ico">👥</div><h3>Online mit Freunden</h3><p>Lobby, eigenes Setup, eigene Box mit Crew, Siegerehrung und Neustart mit allen.</p></div>
+      <div class="card"><div class="ico">🔧</div><h3>Boxenstopps &amp; Strategie</h3><p>Sprit, Reifen, Reparatur – die Crew kommt erst, wenn du sie rufst. Strafen, Gelbphasen, Full Course Yellow.</p></div>
+      <div class="card"><div class="ico">🌙</div><h3>Tag, Nacht und Regen</h3><p>Echte Scheinwerfer, nasse Fahrbahn, Reifentemperatur und Verschleiß.</p></div>
+      <div class="card"><div class="ico">💨</div><h3>Drift-Show</h3><p>Alle drei Stunden an La Source – anmelden, auf der Tribüne Platz nehmen und zuschauen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shots">
+      <img src="shot_drift.jpg" alt="Drift-Show an La Source">
+      <img src="shot_chase.jpg" alt="Startaufstellung in Spa">
+      <img src="shot_cockpit.jpg" alt="Cockpit-Ansicht">
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Installieren in einer Minute</h2>
+    <p class="sub">Herunterladen, öffnen, losfahren. Beim allerersten Start fragt dein Computer einmal nach, weil das Spiel von einem unabhängigen Entwickler kommt – danach nie wieder.</p>
+    <div class="install">
+      <div class="os" id="os-win">
+        <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7-1v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>Windows</h3>
+        <div class="size">Windows 10 / 11 · 64 Bit · ca. 130 MB</div>
+        <a class="btn primary" href="https://github.com/davidbaer88881-jpg/troisforets24-updates/releases/latest/download/TroisForets24_Windows_Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          <span>Für Windows laden<small>TroisForets24_Windows_Setup.exe</small></span>
+        </a>
+        <ol class="steps">
+          <li><b>Setup öffnen</b> – die heruntergeladene Datei doppelklicken.</li>
+          <li><b>Einmalig bestätigen:</b> Erscheint „Der Computer wurde durch Windows geschützt“, auf <b>„Weitere Informationen“</b> und dann <b>„Trotzdem ausführen“</b> klicken.</li>
+          <li><b>Weiter → Fertig.</b> Keine Administratorrechte nötig, das Spiel startet direkt. Verknüpfungen liegen auf dem Desktop und im Startmenü.</li>
+        </ol>
+      </div>
+      <div class="os" id="os-mac">
+        <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Mac</h3>
+        <div class="size">macOS 11 oder neuer · Apple Silicon &amp; Intel · ca. 170 MB</div>
+        <a class="btn primary" href="https://github.com/davidbaer88881-jpg/troisforets24-updates/releases/latest/download/TroisForets24_Mac.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          <span>Für Mac laden<small>TroisForets24_Mac.zip</small></span>
+        </a>
+        <ol class="steps">
+          <li><b>Entpacken</b> – Safari erledigt das automatisch, sonst die ZIP-Datei doppelklicken.</li>
+          <li><b>„Trois Forêts 24“ in den Ordner „Programme“ ziehen.</b></li>
+          <li><b>Einmalig erlauben:</b> Spiel öffnen. Meldet macOS, dass es nicht geprüft werden kann, auf <b>„Fertig“</b> klicken, dann <b>Systemeinstellungen → Datenschutz &amp; Sicherheit</b> öffnen und ganz unten <b>„Trotzdem öffnen“</b> wählen. Auf älteren Macs reicht <b>Rechtsklick → Öffnen</b>.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px"><b>Warum diese Abfrage?</b> Windows und macOS zeigen sie bei jedem Programm, das nicht über ein kostenpflichtiges Entwickler-Zertifikat signiert ist. Das Spiel enthält keine Werbung, sammelt keine Daten und braucht keine Administratorrechte. Nach dem ersten Erlauben startet es ganz normal.</div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="req">
+      <div class="card"><h3>Empfohlen</h3><ul><li>Grafikkarte der letzten 6 Jahre bzw. Apple M1 oder neuer</li><li>8 GB Arbeitsspeicher</li><li>Tastatur, Gamepad oder Lenkrad</li></ul></div>
+      <div class="card"><h3>Online-Rennen</h3><ul><li>Konto im Spiel anlegen (E-Mail)</li><li>Lobby erstellen, Code an Freunde schicken</li><li>Alle brauchen dieselbe Version – das Spiel aktualisiert sich selbst</li></ul></div>
+      <div class="card"><h3>Updates</h3><ul><li>Kommen automatisch beim Start</li><li>Kein neuer Download nötig</li><li>Einstellungen und Rekorde bleiben erhalten</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Fragen</h2>
+    <details><summary>Windows sagt „Der Computer wurde durch Windows geschützt“</summary><p>Das ist der SmartScreen-Filter. Auf „Weitere Informationen“ klicken, dann erscheint der Knopf „Trotzdem ausführen“. Das passiert nur einmal beim Setup.</p></details>
+    <details><summary>Der Mac sagt, die App „kann nicht geöffnet werden“</summary><p>Einmal auf „Fertig“ klicken, dann Systemeinstellungen → Datenschutz &amp; Sicherheit öffnen und unten „Trotzdem öffnen“ wählen. Klappt das nicht, im Terminal einmal <code>xattr -cr "/Applications/Trois Forêts 24.app"</code> eingeben und die App erneut öffnen.</p></details>
+    <details><summary>Wie bekomme ich neue Versionen?</summary><p>Gar nichts tun: Beim Start lädt das Spiel neue Updates selbst herunter. Diese Seite lädt immer die neueste Vollversion.</p></details>
+    <details><summary>Wie deinstalliere ich das Spiel?</summary><p>Windows: Startmenü → Trois Forêts 24 → „deinstallieren“ (oder Einstellungen → Apps). Mac: die App aus „Programme“ in den Papierkorb ziehen.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© David Bärnreuther · Trois Forêts 24 · Fahrzeugmodelle von VTX und Dave Love (Sketchfab, CC-BY) · Ein Fan-Projekt, nicht verbunden mit der FIA, dem Circuit de Spa-Francorchamps oder Fahrzeugherstellern.</div>
+</footer>
+
+<script>
+  // the big button: the download for this computer
+  (function () {
+    var ua = navigator.userAgent || "";
+    var mac = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua);
+    var win = /Windows/.test(ua);
+    var base = "https://github.com/davidbaer88881-jpg/troisforets24-updates/releases/latest/download/";
+    var main = document.getElementById("dl-main");
+    var text = document.getElementById("dl-main-text");
+    if (win) {
+      main.href = base + "TroisForets24_Windows_Setup.exe";
+      text.innerHTML = "Für Windows herunterladen<small>Version 55 · ca. 130 MB</small>";
+      document.getElementById("os-win").classList.add("active");
+    } else if (mac) {
+      main.href = base + "TroisForets24_Mac.zip";
+      text.innerHTML = "Für Mac herunterladen<small>Version 55 · ca. 170 MB</small>";
+      document.getElementById("os-mac").classList.add("active");
+    }
+  })();
+</script>
+</body>
+</html>
